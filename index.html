@@ -1,139 +1,60 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#080d16">
-<meta name="description" content="REAL PHONE 3D - تجربة هاتف ثلاثي الأبعاد مع ربط بوظائف الجهاز">
-<link rel="manifest" href="./manifest.webmanifest">
-<title>REAL PHONE 3D</title>
-<style>
-:root{color-scheme:dark;--cyan:#62d9ff;--panel:#111d2d;--line:#35506d}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 20%,#1c3550,#080d16 68%);color:#eff7ff;font-family:system-ui,-apple-system,Arial;min-height:100vh}
-.app{min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));gap:10px}
-header{text-align:center}h1{font-size:19px;letter-spacing:2px;margin:0}header p,.hint{font-size:11px;color:#91a9c2;margin:5px 0}
-.stage{flex:1;min-height:420px;width:100%;display:grid;place-items:center;perspective:1200px;touch-action:pan-y}
-.phone-wrap{width:min(72vw,300px);height:min(61vh,570px);min-height:390px;position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 28px 28px #000b)}
-.phone-shell{position:absolute;inset:0;transform-style:preserve-3d}
-.face{position:absolute;inset:0;border-radius:43px;padding:5px;backface-visibility:hidden;background:linear-gradient(120deg,#c1c9d1,#303944 18%,#080b10 35%,#7d8996 50%,#111821 72%,#c0c8d0);box-shadow:inset 0 0 0 1px #e4e9f366,0 0 0 1px #000}
-.front{transform:translateZ(5px)}.rear{transform:rotateY(180deg) translateZ(5px);background:linear-gradient(130deg,#aeb8c3,#1b2633 28%,#080c12 50%,#76818d 72%,#111821)}
-.bezel{height:100%;border-radius:39px;background:#020409;padding:8px;position:relative;overflow:hidden}
-.screen{height:100%;border-radius:32px;overflow:hidden;position:relative;background:linear-gradient(145deg,#132e51,#08101e 60%,#13223a);padding:17px 13px 12px}
-.island{position:absolute;z-index:5;top:8px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:20px;background:#020307}
-.wallpaper{position:absolute;inset:0;background:radial-gradient(circle at 75% 30%,#5ca8d7aa,transparent 30%),linear-gradient(150deg,#102b4b,#08111f 55%,#263d5a)}
-.home{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}.status{display:flex;justify-content:space-between;font-size:10px;padding:0 4px;margin-top:3px}
-.clock{font-size:42px;font-weight:250;line-height:1;margin:38px 0 3px;text-align:center}.date{text-align:center;font-size:12px;color:#d0dfef}
-.widgets{margin:22px 2px 16px;padding:12px;border:1px solid #ffffff25;background:#ffffff13;backdrop-filter:blur(15px);border-radius:17px;font-size:11px}
-.widgetrow{display:flex;justify-content:space-between}.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:17px 9px;margin-top:auto;padding:8px 0 13px}
-.appicon{border:0;background:none;color:white;display:flex;flex-direction:column;align-items:center;gap:5px;font:inherit;font-size:9px;padding:0;cursor:pointer}
-.glyph{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;font-size:21px;box-shadow:inset 0 1px 1px #fff8,0 4px 10px #0005;background:linear-gradient(145deg,#4f8ee8,#17417f)}
-.appicon:nth-child(2) .glyph{background:linear-gradient(145deg,#50d6a0,#087d70)}.appicon:nth-child(3) .glyph{background:linear-gradient(145deg,#e9a45b,#a64a25)}.appicon:nth-child(4) .glyph{background:linear-gradient(145deg,#a68aff,#5543a6)}
-.dock{display:flex;justify-content:space-around;background:#ffffff20;border:1px solid #ffffff22;border-radius:20px;padding:8px;margin-bottom:3px}.dock .glyph{width:40px;height:40px}
-.homebar{position:absolute;z-index:6;bottom:7px;left:50%;transform:translateX(-50%);width:105px;height:4px;background:#ffffffd9;border-radius:9px}
-.camera-bump{position:absolute;top:28px;right:24px;width:118px;height:118px;border-radius:28px;background:linear-gradient(145deg,#303b49,#080c12);border:1px solid #8995a455;box-shadow:inset 0 1px 4px #fff3}
-.lens{position:absolute;width:39px;height:39px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8ca8c5 0 5%,#142b46 18%,#02050a 56%,#52647a 68%,#080b10 75%);border:3px solid #8794a2;box-shadow:0 2px 6px #000}.lens.one{top:12px;right:12px}.lens.two{top:62px;right:12px}.lens.three{top:12px;right:62px}.flash{position:absolute;top:68px;right:68px;width:13px;height:13px;border-radius:50%;background:#e8e4c8;box-shadow:0 0 9px #fff8}
-.rear-logo{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);font-size:20px;letter-spacing:3px;color:#aab8c7;text-shadow:0 2px 5px #000}
-.subpage{display:none;position:absolute;z-index:8;inset:0;background:linear-gradient(160deg,#172e4a,#08111f 70%);padding:45px 15px 20px;overflow:auto}.subpage.show{display:flex;flex-direction:column}
-.subhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.subhead button,.action{border:1px solid #ffffff30;color:#fff;background:#ffffff17;border-radius:12px;padding:9px 12px}
-.panel{padding:14px;border:1px solid #ffffff25;background:#ffffff12;border-radius:16px;margin-bottom:10px;font-size:13px}
-.bottom{margin-top:auto;display:flex;justify-content:center;padding-top:12px}
-.controls,.real-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;width:100%;max-width:560px}
-.controls button,.real-tools button{background:#10263b;color:#e8f1ff;border:1px solid #3c6585;border-radius:12px;padding:10px 12px;font-size:12px}
-.real-tools button:active,.controls button:active{background:#1b4260}
-input[type=file]{display:none}.preview{max-width:100%;max-height:180px;border-radius:12px;margin-top:8px;object-fit:contain}
-.device-info{font-size:11px;color:#b8c8da;line-height:1.7;overflow-wrap:anywhere}
-.toast{position:fixed;z-index:20;bottom:calc(25px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#dcecff;color:#102039;padding:10px 14px;border-radius:12px;font-size:12px;opacity:0;transition:.2s;pointer-events:none;max-width:90%;text-align:center}.toast.on{opacity:1}
-.camera-modal{display:none;position:fixed;z-index:30;inset:0;background:#03070df2;align-items:center;justify-content:center;flex-direction:column;padding:20px;gap:12px}.camera-modal.show{display:flex}.camera-modal video{width:min(94vw,560px);max-height:70vh;object-fit:cover;border-radius:18px;background:#111}
-@media(max-height:700px){.stage{min-height:350px}.phone-wrap{height:52vh;min-height:350px}.widgets{margin:12px 2px}.clock{margin-top:27px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avatar Studio</title>
+  <meta name="description" content="Realistic, rigged 3D characters you can dress, animate and export.">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
-<main class="app">
-<header><h1>REAL PHONE 3D</h1><p>هاتف ثلاثي الأبعاد مع وظائف جهازك الحقيقية</p></header>
-<div class="stage" id="stage">
- <div class="phone-wrap" id="phone">
-  <div class="phone-shell">
-   <div class="face front"><div class="bezel"><div class="screen"><div class="wallpaper"></div><div class="island"></div>
-    <div class="home" id="home"><div class="status"><span id="smallTime">9:41</span><span>◉ Wi‑Fi ▰</span></div><div class="clock" id="clock">9:41</div><div class="date" id="dateText"></div>
-     <div class="widgets"><div class="widgetrow"><b>هاتفك داخل اللعبة</b><span>✨ جاهز</span></div><div style="color:#c4d5e8;margin-top:7px">يمكنك استخدام الأزرار أدناه للوصول إلى وظائف جهازك بموافقتك.</div></div>
-     <div class="apps" id="apps"></div><div class="dock" id="dock"></div>
-    </div>
-    <div class="subpage" id="subpage"><div class="subhead"><b id="pageTitle">التطبيق</b><button id="back">رجوع</button></div><div id="pageContent"></div><div class="bottom"><button class="action" id="homeBtn">⌂ الشاشة الرئيسية</button></div></div><div class="homebar"></div>
-   </div></div>
-   <div class="face rear"><div class="bezel"><div class="screen" style="background:linear-gradient(145deg,#111923,#06090e)"><div class="camera-bump"><i class="lens one"></i><i class="lens two"></i><i class="lens three"></i><i class="flash"></i></div><div class="rear-logo">REAL PHONE</div><div style="position:absolute;bottom:28px;left:0;right:0;text-align:center;color:#728196;font-size:10px;letter-spacing:2px">3D EDITION</div></div></div></div>
-  </div>
- </div>
-</div>
-<div class="controls"><button id="rotate">تدوير</button><button id="flip">الأمام / الخلف</button><button id="reset">إعادة الضبط</button></div>
-<div class="hint">اسحب المجسم بإصبعك · اضغط على التطبيقات · اقلب الهاتف لرؤية الكاميرات الخلفية</div>
-<div class="real-tools">
- <button id="pickPhoto">🖼️ معرض الصور</button><input id="photoInput" type="file" accept="image/*">
- <button id="openCamera">📷 فتح كاميرا الجوال</button><button id="stopCamera" hidden>إيقاف الكاميرا</button>
- <button id="vibrate">〰️ اختبار الاهتزاز</button><button id="deviceInfo">معلومات الجهاز</button>
- <input id="captureInput" type="file" accept="image/*" capture="environment">
- <img id="pickedImage" class="preview" hidden alt="الصورة التي اخترتها">
- <div id="deviceDetails" class="device-info"></div>
-</div>
-</main>
-<div class="camera-modal" id="cameraModal"><video id="cameraView" autoplay playsinline></video><div><button class="action" id="takePhoto">التقاط صورة</button> <button class="action" id="closeCamera">إغلاق الكاميرا</button></div><canvas id="captureCanvas" hidden></canvas></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>
-const $=id=>document.getElementById(id);
-const phone=$('phone'),home=$('home'),sub=$('subpage'),toast=$('toast');
-let rx=-7,ry=0,down=null,cameraStream=null,photoUrl=null;
-function notify(s){toast.textContent=s;toast.classList.add('on');clearTimeout(notify.t);notify.t=setTimeout(()=>toast.classList.remove('on'),2300)}
-function apply(){phone.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`}
-function goHome(){sub.classList.remove('show');home.style.display='flex'}
-const apps=[['📞','الهاتف'],['💬','الرسائل'],['📷','الكاميرا'],['⚙️','الإعدادات'],['🖼️','الصور'],['🎵','الصوت'],['🌐','المتصفح'],['ℹ️','حول التطبيق']];
-function openApp(name){
- $('pageTitle').textContent=name;
- const views={
- 'الهاتف':'<div class="panel">الاتصال الهاتفي الحقيقي لا يتم من داخل صفحة الويب. يمكن فتح تطبيق الاتصال عبر رابط tel: بعد ضغطك.</div><button class="action" id="dialDemo">فتح لوحة الاتصال</button>',
- 'الرسائل':'<div class="panel">يمكن تجهيز رسالة وفتح تطبيق الرسائل الافتراضي، ولا يتم إرسال أي شيء دون تدخلك.</div><button class="action" id="smsDemo">إنشاء رسالة</button>',
- 'الكاميرا':'<div class="panel">استخدم زر «فتح كاميرا الجوال» لطلب إذن الكاميرا.</div><button class="action" id="cameraFromApp">فتح الكاميرا</button>',
- 'الإعدادات':'<div class="panel">الربط مع الجهاز يتم وفق أذونات iOS أو Android. لا تستطيع صفحة الويب تغيير إعدادات النظام أو قراءة البيانات الخاصة.</div><div class="panel">الحالة: تعمل الواجهة داخل المتصفح</div>',
- 'الصور':'<div class="panel">اضغط زر معرض الصور لاختيار صورة من جهازك وعرضها هنا.</div><button class="action" id="photosFromApp">اختيار صورة</button>',
- 'الصوت':'<div class="panel">اختبار الاهتزاز متاح فقط إذا كان المتصفح والجهاز يدعمانه.</div><button class="action" id="vibrateFromApp">اختبار الاهتزاز</button>',
- 'المتصفح':'<div class="panel">اكتب عنوان موقع لفتحه في المتصفح الخارجي.</div><input id="webAddress" placeholder="https://example.com" style="width:100%;padding:12px;border:0;border-radius:10px;color:#111"><button class="action" id="webGo" style="margin-top:10px">فتح الموقع</button>',
- 'حول التطبيق':'<div class="panel">REAL PHONE 3D<br>نسخة تجريبية متوافقة مع الويب، ومهيأة للتغليف كتطبيق أصلي باستخدام Capacitor.</div>'
- };
- $('pageContent').innerHTML=views[name]||'<div class="panel">تطبيق تجريبي</div>';home.style.display='none';sub.classList.add('show');
- $('dialDemo')?.addEventListener('click',()=>location.href='tel:');
- $('smsDemo')?.addEventListener('click',()=>location.href='sms:');
- $('cameraFromApp')?.addEventListener('click',startCamera);
- $('photosFromApp')?.addEventListener('click',()=>$('photoInput').click());
- $('vibrateFromApp')?.addEventListener('click',vibrate);
- $('webGo')?.addEventListener('click',()=>{let u=$('webAddress').value.trim();if(!/^https?:\/\//i.test(u))u='https://'+u;if(u!=='https://')window.open(u,'_blank','noopener')});
-}
-function drawApps(){const make=a=>{let b=document.createElement('button');b.className='appicon';b.innerHTML=`<span class="glyph">${a[0]}</span><span>${a[1]}</span>`;b.onclick=()=>openApp(a[1]);return b};apps.forEach(a=>$('apps').append(make(a)));[['☎️','الهاتف'],['🌐','المتصفح'],['📷','الكاميرا']].forEach(a=>$('dock').append(make(a)))}
-$('back').onclick=goHome;$('homeBtn').onclick=goHome;
-$('stage').addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,rx,ry};$('stage').setPointerCapture(e.pointerId)});
-$('stage').addEventListener('pointermove',e=>{if(!down)return;ry=down.ry+(e.clientX-down.x)*.55;rx=Math.max(-35,Math.min(35,down.rx-(e.clientY-down.y)*.45));apply()});
-['pointerup','pointercancel','lostpointercapture'].forEach(ev=>$('stage').addEventListener(ev,()=>down=null));
-$('rotate').onclick=()=>{ry+=35;apply()};
-$('flip').onclick=()=>{ry+=180;apply()};
-$('reset').onclick=()=>{rx=-7;ry=0;apply();goHome()};
-function vibrate(){if(navigator.vibrate){navigator.vibrate([100,50,100]);notify('أُرسل طلب الاهتزاز إلى المتصفح')}else notify('هذه الميزة غير مدعومة في هذا المتصفح أو الجهاز')}
-$('vibrate').onclick=vibrate;
-$('deviceInfo').onclick=()=>{$('deviceDetails').textContent=`المتصفح: ${navigator.userAgent} | اللغة: ${navigator.language} | المنصة: ${navigator.platform||'غير متاحة'} | الشاشة: ${screen.width}×${screen.height} | الاتصال الآمن: ${window.isSecureContext?'نعم':'لا'}`};
-$('pickPhoto').onclick=()=>$('photoInput').click();
-$('photoInput').onchange=()=>showPicked($('photoInput').files?.[0]);
-$('captureInput').onchange=()=>showPicked($('captureInput').files?.[0]);
-function showPicked(f){if(!f)return;if(!f.type.startsWith('image/'))return notify('الملف المختار ليس صورة');if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(f);$('pickedImage').src=photoUrl;$('pickedImage').hidden=false;notify('تم اختيار الصورة من جهازك')}
-async function startCamera(){
- try{
-  if(!navigator.mediaDevices?.getUserMedia){$('captureInput').click();notify('فتح منتقي الكاميرا؛ للحصول على بث مباشر افتح النسخة عبر HTTPS');return}
-  cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
-  $('cameraView').srcObject=cameraStream;$('cameraModal').classList.add('show');$('stopCamera').hidden=false;
- }catch(err){notify(err.name==='NotAllowedError'?'لم تسمح بإذن الكاميرا. فعّل الإذن من إعدادات المتصفح.':'تعذر فتح الكاميرا؛ جرّب منتقي الصور أو تحقق من HTTPS')}
-}
-function stopCamera(){if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}$('cameraModal').classList.remove('show');$('stopCamera').hidden=true}
-$('openCamera').onclick=startCamera;$('stopCamera').onclick=stopCamera;$('closeCamera').onclick=stopCamera;
-$('takePhoto').onclick=()=>{const v=$('cameraView'),c=$('captureCanvas');if(!v.videoWidth)return notify('انتظر حتى تعمل الكاميرا');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);c.toBlob(blob=>{if(!blob)return;showPicked(new File([blob],'real-phone-capture.jpg',{type:'image/jpeg'}));stopCamera()},'image/jpeg',.92)};
-$('clock').textContent=$('smallTime').textContent=new Intl.DateTimeFormat('en',{hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
-$('dateText').textContent=new Intl.DateTimeFormat('ar-SA',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
-drawApps();apply();
-window.addEventListener('pagehide',()=>{stopCamera();if(photoUrl)URL.revokeObjectURL(photoUrl)});
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script>
-</body></html>
+  <header class="topbar">
+    <div class="brand"><span class="logo" aria-hidden="true">◆</span> Avatar Studio</div>
+    <nav class="actions">
+      <button id="random" title="Random character">🎲 <span>Randomize</span></button>
+      <button id="share" title="Copy a link to this avatar">🔗 <span>Share</span></button>
+      <div class="export">
+        <button id="export" class="primary" aria-haspopup="menu" aria-expanded="false" title="Download as a 3D file or picture">⬇ <span>Export</span></button>
+        <div id="export-menu" class="menu" role="menu" hidden>
+          <p class="menu-note">Need FBX? Export GLB, open it in Blender (File → Import → glTF), then File → Export → FBX.</p>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="viewport">
+      <canvas id="scene" aria-label="3D avatar preview. Drag to rotate, scroll to zoom."></canvas>
+      <div id="poses" class="poses" role="group" aria-label="Pose"></div>
+      <div class="view-tools">
+        <button id="spin" title="Auto-rotate">⟳</button>
+        <button id="closeup" title="Face close-up">☺</button>
+        <button id="recenter" title="Full body view">⌖</button>
+      </div>
+      <p class="hint">Drag to rotate · scroll to zoom</p>
+      <div id="loading" class="loading" hidden>
+        <p id="loading-text">Loading…</p>
+        <div class="bar"><div id="loading-bar"></div></div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2>Choose a person</h2>
+      <div id="presets" class="presets"></div>
+      <h2>Customize</h2>
+      <div id="options"></div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
