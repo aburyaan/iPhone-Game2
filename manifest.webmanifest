@@ -1,0 +1,11 @@
+{
+  "name": "REAL PHONE 3D",
+  "short_name": "REAL PHONE",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080d16",
+  "theme_color": "#080d16",
+  "icons": []
+}
